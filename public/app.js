@@ -125,7 +125,7 @@ function viewHome() {
       <li>Bejelölöd, mit ettél és ittál. Az étterem <b>minden tételre 13% szervízdíjat</b> számolt fel – ezt hozzáadjuk, és külön is látod.</li>
       <li>${esc(B)} fogyasztását, az asztalra kért ásványvizet és a torta felszolgálását <b>${N} felé osztjuk</b>, szervízdíjjal.</li>
       <li>A tortát és a virágot (${ft(DATA.gift.amount)}) ${esc(GIFTER)} vette – ez is ${N} felé oszlik, szervízdíj nélkül.</li>
-      <li>Amint ${esc(PAYEE)} beírja ${esc(B)} fogyasztását, megjelenik a végösszeged. Elutalod Vidinek, aztán itt jelzed.</li>
+      <li>Elutalod a végösszeget Vidinek, aztán itt jelzed.</li>
     </ol>
     <h2>Hol tartunk?</h2>
     <div class="card">
@@ -300,7 +300,7 @@ function peopleList(admin) {
     const meta = [];
     if (pc.rec.submittedAt) meta.push(`saját: ${ft(pc.rows[0].total)}`);
     if (pc.isPayee) meta.push("ő fizette a számlát");
-    if (pc.due < 0) meta.push(`${PAYEE} utal neki`);
+    if (pc.due < 0 && pc.rec.submittedAt) meta.push(`${PAYEE} utal neki`);
     if (pc.changedSincePaid) meta.push(`<b style="color:var(--warn)">utalás óta változott (jelzett: ${ft(pc.rec.paidAmount)})</b>`);
     let acts = "";
     if (admin) {
@@ -372,18 +372,15 @@ function viewAdmin() {
     <h2>1. ${esc(B)} fogyasztása</h2>
     <p class="lead">Jelöld be, mit evett-ivott ${esc(B)}. Ez ${N} felé oszlik, szervízdíjjal. Most: <b class="nowrap">${ft(hNet)}</b> + 13% = <b class="nowrap">${ft(hNet * (1 + rate))}</b>, fejenként <b class="nowrap">${ft((hNet * (1 + rate)) / N)}</b>.</p>
     <ul class="items">${rows}</ul>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+    <div style="margin-top:14px">
       <button class="btn primary" data-act="hsave" ${busy || !harsiDraft.dirty ? "disabled" : ""}>Mentés</button>
-      <button class="btn ghost" data-act="hfill" ${busy ? "disabled" : ""}>Minden gazdátlant Harsihoz</button>
     </div>
-    <h2>2. Véglegesítés</h2>
-    ${calc.final
-      ? `<div class="note ok"><b>Véglegesítve.</b> Mindenki látja a végösszegét és utalhat.</div>
-         <button class="btn ghost" data-act="final" data-v="0" ${busy ? "disabled" : ""}>Visszavonom a véglegesítést</button>`
-      : `<div class="note info">Amíg nem véglegesíted, senki nem tud utalni – csak bejelölni. Ha ${esc(B)} része megvan, nyomd meg.</div>
-         <button class="btn primary" data-act="final" data-v="1" ${busy || harsiDraft.dirty ? "disabled" : ""}>Véglegesítem – mehetnek az utalások</button>`}
-    <h2>3. Emberek és utalások</h2>
+    ${calc.final ? "" : `<div class="note warn">Amíg ${esc(B)} fogyasztása nincs elmentve, senki nem tud utalni – csak bejelölni.</div>`}
+    <h2>2. Emberek és utalások</h2>
     ${peopleList(true)}
+    <div style="margin-top:14px">
+      <button class="btn ghost" data-act="reset" data-confirm="Biztos? Mindenki tételei törlődnek – koppints újra" ${busy ? "disabled" : ""}>Teszt adatok törlése (${esc(B)} fogyasztása marad)</button>
+    </div>
     <h2>Gazdátlan tételek</h2>
     ${unclaimedBlock()}
     <h2>Ellenőrzés</h2>
@@ -480,20 +477,16 @@ app.addEventListener("click", async (e) => {
       render();
       break;
     }
-    case "hfill":
-      for (const it of calc.items) {
-        const free = it.qty - it.claimed;
-        if (free > 0) harsiDraft.items[it.id] = free;
-      }
-      harsiDraft.dirty = true;
-      render();
-      break;
     case "hsave": {
       const ok = await act("/api/admin", { key: adminKey, action: "harsi", items: harsiDraft.items }, `${B} fogyasztása elmentve.`);
       if (ok) { harsiDraft.dirty = false; setState(state); render(); }
       break;
     }
-    case "final": await act("/api/admin", { key: adminKey, action: "final", value: b.dataset.v === "1" }, b.dataset.v === "1" ? "Véglegesítve – mehetnek az utalások." : "Véglegesítés visszavonva."); break;
+    case "reset": {
+      const ok = await act("/api/admin", { key: adminKey, action: "reset" }, "Teszt adatok törölve.");
+      if (ok) { for (const k of Object.keys(drafts)) delete drafts[k]; setState(state); render(); }
+      break;
+    }
     case "received": await act("/api/admin", { key: adminKey, action: "received", id, value: b.dataset.v === "1" }, "Rögzítve."); break;
     case "unlock": await act("/api/admin", { key: adminKey, action: "unlock", id }, "Feloldva."); break;
     case "clear": await act("/api/admin", { key: adminKey, action: "clear", id }, "Tételek törölve."); break;
@@ -503,7 +496,7 @@ app.addEventListener("click", async (e) => {
 lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest("[data-lb-close]")) closePhoto(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePhoto(); });
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
-setInterval(() => { if (document.visibilityState === "visible" && !busy) refresh(); }, 15000);
+setInterval(() => { if (document.visibilityState === "visible" && !busy) refresh(); }, 30000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
 
 render();

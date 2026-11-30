@@ -56,7 +56,7 @@ async function personAction(body, state, store) {
   } else if (body.action === "paid") {
     if (p.id === DATA.payee.id) return fail("Te fizetted a számlát, neked nincs utalnivalód.");
     if (!rec.submittedAt) return fail("Előbb mentsd el, mit fogyasztottál.");
-    if (!state.admin.harsiFinal) return fail(`A végösszeg még nem végleges: Vidi még nem adta meg ${DATA.birthday} fogyasztását.`, 409);
+    if (!Object.keys(state.admin.harsi || {}).length) return fail(`A végösszeg még nem végleges: Vidi még nem adta meg ${DATA.birthday} fogyasztását.`, 409);
     const me = compute({ ...state, people: { ...state.people, [p.id]: rec } }).people.find((x) => x.id === p.id);
     rec.paidAt = now;
     rec.paidAmount = me.due;
@@ -86,10 +86,12 @@ async function adminAction(body, state, store) {
       admin.harsi = items;
       break;
     }
-    case "final":
-      admin.harsiFinal = !!body.value;
-      admin.harsiFinalAt = body.value ? now : null;
-      break;
+    case "reset": {
+      // Teszt adatok törlése: minden ember adata törlődik, Harsi fogyasztása marad.
+      await Promise.all(DATA.people.map((p) => store.delete("person/" + p.id)));
+      for (const p of DATA.people) state.people[p.id] = {};
+      return json({ state });
+    }
     case "received":
     case "unlock":
     case "clear": {

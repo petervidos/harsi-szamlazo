@@ -21,13 +21,13 @@ export function cleanItems(items, data = DATA) {
 const netOf = (items, data) =>
   data.items.reduce((s, it) => s + (items?.[it.id] || 0) * it.price, 0);
 
-// state = { people: { [id]: { items, submittedAt, paidAt, paidAmount, receivedAt } }, admin: { harsi, harsiFinal } }
+// state = { people: { [id]: { items, submittedAt, paidAt, paidAmount, receivedAt } }, admin: { harsi } } — Harsi része akkor számít, ha van mentett tétele
 export function compute(state, data = DATA) {
   const rate = data.serviceRate;
   const n = data.people.length;
   const admin = state?.admin || {};
   const harsi = admin.harsi || {};
-  const final = !!admin.harsiFinal;
+  const final = Object.keys(harsi).length > 0;
   const recs = state?.people || {};
   const nameOf = Object.fromEntries(data.people.map((p) => [p.id, p.name]));
 
