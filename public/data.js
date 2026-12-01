@@ -4,7 +4,7 @@
 const PHOTO = "https://pingrumba.hu/wp-content/uploads/";
 
 export const DATA = {
-  title: "Harsi Szülinapi Számlázója",
+  title: "Harsi Szülinapi Számlaszétosztója",
   venue: "Pingrumba",
   date: "2026. november 30.",
   birthday: "Harsi",

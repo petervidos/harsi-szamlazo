@@ -87,7 +87,7 @@ const ICON = {
 const iconFor = (it) => it.kind === "coffee" || it.kind === "hot" ? ICON.cup : it.kind === "beer" ? ICON.beer : it.cat === "desszert" ? ICON.scoop : ICON.glass;
 const candle = '<svg width="16" height="22" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1c3.5 4.5 3.5 8 0 10.5C7.5 9 7.5 5.5 11 1z" fill="#ff8aa3"/><rect x="8" y="12.5" width="6" height="17" rx="1.5" fill="#fbeef2"/><path d="M8 17l6-2.5M8 22l6-2.5M8 27l6-2.5" stroke="#c42e50" stroke-width="1.6"/></svg>';
 const brandBar = () => `<header class="band"><div class="wrap"><a class="brand" href="#">${candle}${esc(DATA.title)}</a></div></header>`;
-const footer = () => `<footer>Árak és fotók: <a href="${DATA.menuUrl}" target="_blank" rel="noopener">Pingrumba</a></footer>`;
+const footer = () => "";
 const lineList = (lines) => lines.map((l) => esc(l.name) + (l.q > 1 ? " ×" + l.q : "")).join(", ");
 
 function liveFor(pid) {
@@ -101,9 +101,9 @@ function viewHome() {
   return `<header class="band home"><div class="wrap">
       <div class="brand">${candle}${esc(DATA.venue)} · ${esc(DATA.date)}</div>
       <h1>${esc(DATA.title)}</h1>
-      <p>Válaszd ki a neved, jelöld be, mit ettél-ittál, és megmutatjuk, mennyit kell utalnod.</p>
     </div></header>
     <main class="wrap">
+      <p class="home-lead">Válaszd ki a neved, jelöld be, mit <span class="nowrap">ettél-ittál</span>, és fizess! :)</p>
       <ul class="names">${calc.people.map((pc) => `<li><a class="name" href="#p-${pc.id}">
         <span>${esc(pc.name)}</span>${isDone(pc) ? '<span class="ok">✓ kész</span>' : ""}</a></li>`).join("")}</ul>
     </main>${footer()}`;
@@ -156,7 +156,7 @@ function viewPick(pid) {
   return `${brandBar()}<main class="wrap">
     <a class="back" href="#">← Másik név</a>
     <h1 class="page">Szia ${esc(pc.name)}!</h1>
-    <p class="lead">Jelöld ki, hogy mit ettél-ittál!</p>
+    <p class="lead">Jelöld ki, hogy mit <span class="nowrap">ettél-ittál</span>!</p>
     ${cats}
   </main>
   <div class="bar"><div class="wrap bar-in">
@@ -172,7 +172,7 @@ function receipt(pc) {
   const totalLabel = pc.isPayee ? "A te részed" : pc.due < 0 ? `${esc(personById[DATA.payee.id].name)} utal neked` : "Utalandó";
   const totalVal = pc.isPayee ? pc.total : Math.abs(pc.due);
   return `<div class="receipt">
-    <div class="line"><span>Amit ettél-ittál<small>${ownSub}</small></span><span class="money">${ft(pc.ownNet)}</span></div>
+    <div class="line"><span>Amit <span class="nowrap">ettél-ittál</span><small>${ownSub}</small></span><span class="money">${ft(pc.ownNet)}</span></div>
     <div class="line"><span>Szervízdíj (13%)</span><span class="money">${ft(pc.ownFee)}</span></div>
     <div class="line"><span>Közös rész<small>${esc(DATA.birthday)} vacsorája, a torta felszolgálása, torta + virág – ${N} felé</small></span><span class="money">${ft(pc.common)}</span></div>
     ${pc.credit ? `<div class="line"><span>A torta és a virág, amit te vettél</span><span class="money">−${ft(pc.credit)}</span></div>` : ""}
@@ -191,7 +191,7 @@ function viewPay(pid) {
   const back = locked ? `<a class="back" href="#">← Főoldal</a>` : `<a class="back" href="#p-${pid}">← Vissza a tételekhez</a>`;
   if (!rec.submittedAt) {
     return `${brandBar()}<main class="wrap">${back}
-      <div class="note info">Előbb jelöld be, mit ettél-ittál.</div>
+      <div class="note info">Előbb jelöld be, mit <span class="nowrap">ettél-ittál</span>.</div>
       <a class="btn primary" href="#p-${pid}">Tételek</a></main>`;
   }
   if (!pc.isPayee && pc.due >= 0 && (rec.paidAt || rec.receivedAt)) {
@@ -277,6 +277,14 @@ function render() {
   app.innerHTML = html;
   document.title = r.id ? `${personById[r.id].name} – ${DATA.title}` : DATA.title;
   if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
+  fitTitle();
+}
+function fitTitle() {
+  const h = document.querySelector(".band.home h1");
+  if (!h) return;
+  h.style.fontSize = "";
+  let fs = parseFloat(getComputedStyle(h).fontSize);
+  while (h.scrollWidth > h.clientWidth && fs > 12) { fs -= 0.5; h.style.fontSize = fs + "px"; }
 }
 
 function openPhoto(id) {
@@ -351,6 +359,10 @@ app.addEventListener("click", async (e) => {
 lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest("[data-lb-close]")) closePhoto(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePhoto(); });
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+window.addEventListener("resize", fitTitle);
+document.fonts?.ready.then(fitTitle);
+document.fonts?.addEventListener?.("loadingdone", fitTitle);
+window.addEventListener("load", fitTitle);
 setInterval(() => { if (document.visibilityState === "visible" && !busy) refresh(); }, 30000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
 

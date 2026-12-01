@@ -1,4 +1,4 @@
-# Harsi Szülinapi Számlázója
+# Harsi Szülinapi Számlaszétosztója
 
 Bill splitter for Harsi's birthday dinner at Pingrumba (2026-11-30). Everyone picks their name, taps what they ate and drank, and sees what to transfer to Vidi. Then they tap "Elutaltam".
 

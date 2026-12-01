@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harsi Szülinapi Számlázója</title>
+<title>Harsi Szülinapi Számlaszétosztója</title>
 <meta name="description" content="Jelöld be, mit ettél-ittál a Pingrumbában, és lásd, mennyit kell utalnod.">
 <meta name="theme-color" content="#2d1633">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d1633'/%3E%3Cpath d='M16 5c2 3 2 5 0 7-2-2-2-4 0-7z' fill='%23ff8aa3'/%3E%3Crect x='14.5' y='12' width='3' height='9' rx='1' fill='%23fbeef2'/%3E%3Cpath d='M7 21h18v6H7z' fill='%23c42e50'/%3E%3C/svg%3E">
@@ -46,8 +46,9 @@ button{font:inherit;color:inherit}
 .band a{color:inherit;text-decoration:none}
 .brand{font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;min-height:32px}
 .band.home{padding:30px 0 40px}
-.band.home h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin:10px 0 8px;font-weight:700;text-wrap:balance}
-.band.home p{margin:0;color:var(--bandmuted)}
+.band.home h1{font-size:clamp(18px,5.4vw,40px);line-height:1.1;margin:10px 0 2px;font-weight:700;white-space:nowrap;overflow:hidden}
+.band.home .brand{font-weight:400;font-size:14px;color:var(--bandmuted)}
+.home-lead{margin:10px 0 0;font-size:17px;color:var(--ink)}
 
 main{padding:22px 0 130px}
 h1.page{font-size:clamp(26px,6vw,34px);line-height:1.1;margin:2px 0 6px;text-wrap:balance}
