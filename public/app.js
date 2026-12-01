@@ -129,7 +129,7 @@ function row(it, pid) {
     : `<span class="thumb ph" aria-hidden="true">${iconFor(it)}</span>`;
   return `<li class="row${mine ? " mine" : ""}${gone ? " gone" : ""}"${free ? ` data-act="inc" data-id="${it.id}"` : ""}>
     ${thumb}
-    <div class="txt"><span class="nm">${esc(it.name)}</span><span class="meta">${ft(it.price)}</span>
+    <div class="txt"><span class="nm">${esc(it.name)}</span><span class="meta">${it.qty} adag × ${ft(it.price)}</span>
       <span class="chips" aria-label="${esc(say)}">${chips}</span></div>
     <div class="acts">
       ${mine ? `<button class="act" type="button" id="m-${it.id}" data-act="dec" data-id="${it.id}" aria-label="${esc(it.name)}: egyet vissza">−</button>` : ""}
