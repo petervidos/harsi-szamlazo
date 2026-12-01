@@ -150,8 +150,8 @@ function viewPick(pid) {
   const [label, amount] = dueLabel(pc);
   return `${brandBar()}<main class="wrap">
     <a class="back" href="#">← Másik név</a>
-    <h1 class="page">Szia, ${esc(pc.name)}!</h1>
-    <p class="lead">Koppints arra, amit ettél vagy ittál. A képre koppintva megnézheted az ételt.</p>
+    <h1 class="page">Szia ${esc(pc.name)}!</h1>
+    <p class="lead">Jelöld ki, hogy mit ettél-ittál!</p>
     ${cats}
   </main>
   <div class="bar"><div class="wrap bar-in">
@@ -189,6 +189,9 @@ function viewPay(pid) {
       <div class="note info">Előbb jelöld be, mit ettél-ittál.</div>
       <a class="btn primary" href="#p-${pid}">Tételek</a></main>`;
   }
+  if (!pc.isPayee && pc.due >= 0 && (rec.paidAt || rec.receivedAt)) {
+    return `${brandBar()}<main class="wrap"><div class="thanks">Köszi! :)</div></main>`;
+  }
   let head, action = "";
   if (pc.isPayee) {
     head = `<h1 class="page">A te részed, ${esc(pc.name)}</h1><div class="big">${ft(pc.total)}</div>`;
@@ -200,15 +203,11 @@ function viewPay(pid) {
       : `<p class="hint">Neked nincs teendőd – Vidi elutalja.</p>`;
   } else {
     head = `<h1 class="page">${esc(pc.name)}, ennyit kell utalnod</h1><div class="big">${ft(pc.due)}</div>`;
-    if (rec.receivedAt) action = `<div class="note ok">Vidi megkapta. Rendezve ✓</div>`;
-    else if (rec.paidAt) action = `<div class="note ok">Köszi! Jelezted, hogy elutaltál ${ft(rec.paidAmount)}-ot.</div>`;
-    else action = `<div class="pay"><h3>Utald Vidinek</h3>
+    action = `<div class="pay"><h3>Utald Vidinek</h3>
         <dl class="kv">
           <dt>Revolut</dt><dd><a class="v" href="https://revolut.me/${esc(DATA.payee.revtag)}" target="_blank" rel="noopener">@${esc(DATA.payee.revtag)}</a></dd>
           <dt>Bankszámla</dt><dd><span class="v">${esc(DATA.payee.account)}</span>${copyBtn(DATA.payee.account.replace(/-/g, ""))}</dd>
-          <dt>Név</dt><dd>${esc(DATA.payee.fullName)}</dd>
         </dl>
-        <p class="hint">A közleménybe írd be a neved.</p>
         <button type="button" class="btn primary wide" data-act="paid" ${busy ? "disabled" : ""}>Elutaltam</button>
       </div>`;
   }
@@ -333,7 +332,7 @@ app.addEventListener("click", async (e) => {
       location.hash = "#f-" + pid;
       break;
     }
-    case "paid": await act("/api/person", { action: "paid", id: pid }, "Köszi!"); break;
+    case "paid": await act("/api/person", { action: "paid", id: pid }); break;
     case "received": await act("/api/admin", { key: adminKey, action: "received", id }, "Rögzítve."); break;
     case "clear": await act("/api/admin", { key: adminKey, action: "clear", id }, "Törölve."); delete drafts[id]; setState(state); render(); break;
     case "reset": {
