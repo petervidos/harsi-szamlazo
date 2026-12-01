@@ -4,7 +4,7 @@
 const PHOTO = "https://pingrumba.hu/wp-content/uploads/";
 
 export const DATA = {
-  title: "Harsi Szülinapi Számlázója",
+  title: "Harsi Szülinapi Számlaszétosztója",
   venue: "Pingrumba",
   date: "2026. november 30.",
   birthday: "Harsi",
@@ -66,17 +66,24 @@ export const DATA = {
     { id: "kurkuma-gyomber", cat: "ital", kind: "hot", name: "Meleg kurkuma-gyömbér 0,5 l", qty: 2, price: 1900 },
     { id: "szorp", cat: "ital", name: "Szörp 0,3 l", qty: 2, price: 1200 },
     { id: "zahra", cat: "ital", name: "Zahra", qty: 1, price: 2250, desc: "Ribizli-sumac szirup, hibiszkusz, szóda" },
-    { id: "turmeric", cat: "ital", name: "Turmeric Twist", qty: 1, price: 1600, desc: "Alkoholmentes, kurkumás frissítő" },
+    { id: "turmeric", cat: "ital", name: "Turmeric Twist", qty: 1, price: 1600, desc: "Kurkuma, gyömbér, verjus, szóda" },
     { id: "preselt", cat: "ital", name: "Préselt lé 0,3 l", qty: 1, price: 1450 },
-    { id: "shrubbie", cat: "ital", name: "Shrubbie", qty: 1, price: 1300, desc: "Alkoholmentes frissítő" },
+    { id: "shrubbie", cat: "ital", name: "Shrubbie", qty: 1, price: 1300, desc: "Zöldfűszeres balzsamecet, rozmaring, narancs, szóda" },
     { id: "hibiszkusz", cat: "ital", name: "Jeges hibiszkusz 0,3 l", qty: 1, price: 1200 },
     { id: "ipa", cat: "ital", kind: "beer", name: "Borsodi IPA 0,5 l", qty: 1, price: 1750, desc: "Sör – az egyetlen alkoholos tétel" },
     { id: "szoda", cat: "ital", name: "Házmester-szóda", qty: 1, price: 200, desc: "Egy pohár szóda" },
   ],
 
-  // Közös tételek a blokkon: mindenki egyenlően fizeti (szervízdíjjal).
+  // Harsi fogyasztása (fix): ezt mindenki közösen állja, 12 felé.
+  harsi: { edesburgonya: 1 },
+
+  // Közös tétel a blokkon: mindenki egyenlően fizeti (szervízdíjjal).
   shared: [
-    { id: "viz", name: "Mentes ásványvíz 0,75 l", qty: 1, price: 1050, desc: "Az asztalra kért palack; a 3 utántöltés ingyenes volt" },
-    { id: "torta-felszolgalas", name: "Torta felszolgálása", qty: 1, price: 2500, desc: "A hozott torta díja a blokkon („Torta adag”)" },
+    { id: "torta-felszolgalas", name: "Torta felszolgálása", qty: 1, price: 2500 },
+  ],
+
+  // Ezt Vidi állja (nem osztjuk szét): az asztalra kért ásványvíz.
+  payeeExtras: [
+    { id: "viz", name: "ásványvíz", qty: 1, price: 1050 },
   ],
 };
