@@ -29,7 +29,6 @@ export const DATA = {
     { id: "adam", name: "Ádám" },
     { id: "bori", name: "Bori" },
     { id: "eszter", name: "Eszter" },
-    { id: "gabor", name: "Gábor" },
     { id: "geszti-gabor", name: "Geszti Gábor" },
     { id: "lovics-gabor", name: "Lovics Gábor" },
     { id: "orsi", name: "Orsi" },
@@ -74,7 +73,7 @@ export const DATA = {
     { id: "szoda", cat: "ital", name: "Házmester-szóda", qty: 1, price: 200, desc: "Egy pohár szóda" },
   ],
 
-  // Harsi fogyasztása (fix): ezt mindenki közösen állja, 12 felé.
+  // Harsi fogyasztása (fix): ezt mindenki közösen állja, fejenként egyenlően.
   harsi: { edesburgonya: 1 },
 
   // Közös tétel a blokkon: mindenki egyenlően fizeti (szervízdíjjal).
