@@ -4,7 +4,7 @@ Bill splitter for Harsi's birthday dinner at Pingrumba (2026-11-30). Everyone pi
 
 Each person pays:
 - their own items, plus the 13% service fee
-- a 1/12 share of the common part: Harsi's dinner (1 sweet potato) and the cake-serving charge (both with the service fee), plus the 20 000 Ft cake + flowers gift (no service fee)
+- a 1/11 share of the common part (11 people): Harsi's dinner (1 sweet potato) and the cake-serving charge (both with the service fee), plus the 20 000 Ft cake + flowers gift (no service fee)
 
 Petra bought the gift, so Vidi pays her the difference. Vidi covers the bottle of water himself.
 
