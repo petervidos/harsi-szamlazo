@@ -116,20 +116,25 @@ function row(it, pid) {
   const others = ic.claims.filter((c) => c.pid !== pid);
   const max = it.qty - others.reduce((s, c) => s + c.q, 0) - ic.harsi;
   const free = Math.max(0, max - mine);
-  const names = others.map((c) => esc(c.name) + (c.q > 1 ? " ×" + c.q : "")).join(", ");
-  const freeTxt = free > 0 ? `<span class="free">${free} szabad</span>` : mine ? "" : `<span class="free">elfogyott</span>`;
-  const meta = [ft(it.price), freeTxt, names].filter(Boolean).join(" · ");
+  // Minden adag egy címke: más neve, „Te” vagy „szabad”.
+  const chips = [
+    ...others.flatMap((c) => Array(c.q).fill(`<span class="chip">${esc(c.name)}</span>`)),
+    ...Array(mine).fill('<span class="chip me">Te</span>'),
+    ...Array(free).fill('<span class="chip free">szabad</span>'),
+  ].join("");
   const gone = !mine && free === 0;
+  const say = [others.map((c) => c.name + (c.q > 1 ? " " + c.q : "")).join(", "), mine ? `tiéd ${mine}` : "", free ? `szabad ${free}` : ""].filter(Boolean).join("; ");
   const thumb = it.photo
     ? `<button class="thumb" type="button" data-act="photo" data-id="${it.id}" aria-label="${esc(it.name)} – fotó"><img src="${esc(it.photo)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()"></button>`
     : `<span class="thumb ph" aria-hidden="true">${iconFor(it)}</span>`;
-  return `<li class="row${mine ? " mine" : ""}${gone ? " gone" : ""}"${gone ? "" : ` data-act="inc" data-id="${it.id}"`}>
+  return `<li class="row${mine ? " mine" : ""}${gone ? " gone" : ""}"${free ? ` data-act="inc" data-id="${it.id}"` : ""}>
     ${thumb}
-    <button class="txt" type="button" id="t-${it.id}"${gone ? " disabled" : ` data-act="inc" data-id="${it.id}"`} aria-label="${esc(it.name)}${mine ? `, bejelölve: ${mine}` : ""}">
-      <span class="nm">${esc(it.name)}</span><span class="meta">${meta}</span>
-    </button>
-    ${mine ? `<button class="minus" type="button" id="m-${it.id}" data-act="dec" data-id="${it.id}" aria-label="Egyet vissza">−</button>` : ""}
-    <span class="badge" aria-hidden="true">${mine ? mine : free > 0 ? "+" : ""}</span>
+    <div class="txt"><span class="nm">${esc(it.name)}</span><span class="meta">${ft(it.price)}</span>
+      <span class="chips" aria-label="${esc(say)}">${chips}</span></div>
+    <div class="acts">
+      ${mine ? `<button class="act" type="button" id="m-${it.id}" data-act="dec" data-id="${it.id}" aria-label="${esc(it.name)}: egyet vissza">−</button>` : ""}
+      ${free ? `<button class="act plus" type="button" id="p-${it.id}" data-act="inc" data-id="${it.id}" aria-label="${esc(it.name)}: hozzáadás">+</button>` : ""}
+    </div>
   </li>`;
 }
 

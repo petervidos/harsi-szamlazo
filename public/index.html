@@ -71,16 +71,17 @@ h2{font-size:15px;font-weight:600;color:var(--muted);margin:26px 0 8px;letter-sp
 .thumb{flex:none;width:52px;height:52px;border-radius:10px;overflow:hidden;padding:0;border:0;background:var(--line);display:grid;place-items:center;color:var(--muted);cursor:zoom-in}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb.ph{cursor:inherit}
-.txt{flex:1;text-align:left;background:none;border:0;padding:4px 0;cursor:inherit;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.txt{flex:1;padding:2px 0;display:flex;flex-direction:column;justify-content:center}
 .txt .nm{font-weight:500;line-height:1.25}
-.txt .meta{font-size:14px;color:var(--muted);margin-top:2px}
-.txt .free{color:var(--ok);font-weight:600}
-.row.gone .free{color:var(--muted);font-weight:500}
-.minus{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer}
-.badge{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;border:1.5px solid var(--pom);color:var(--pom)}
-.row.mine .badge{background:var(--pom);color:var(--pomink)}
-.badge:empty{border-color:transparent}
-.txt:focus-visible,.minus:focus-visible,.thumb:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:3px solid var(--pom);outline-offset:2px;border-radius:8px}
+.txt .meta{font-size:14px;color:var(--muted);margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font-size:13px;line-height:1;padding:5px 9px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.chip.me{background:var(--pom);color:var(--pomink);font-weight:600}
+.chip.free{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ok);color:var(--ok);font-weight:500}
+.acts{flex:none;display:flex;gap:8px}
+.act{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:21px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.act.plus{border-color:var(--pom);color:var(--pom)}
+.act:focus-visible,.thumb:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:3px solid var(--pom);outline-offset:2px;border-radius:8px}
 
 /* Alsó sáv */
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--band);color:var(--bandink);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
