@@ -94,6 +94,7 @@ function liveFor(pid) {
   const people = { ...state.people, [pid]: { ...(state.people[pid] || {}), items: drafts[pid].items } };
   return compute({ people }).people.find((p) => p.id === pid);
 }
+const CHECK = '<span class="ok" role="img" aria-label="kész"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></span>';
 const isDone = (pc) => pc.status === "paid" || pc.status === "received" || pc.status === "done";
 
 // ---------- főoldal ----------
@@ -105,7 +106,7 @@ function viewHome() {
     <main class="wrap">
       <p class="home-lead">Válaszd ki a neved, jelöld be, mit <span class="nowrap">ettél-ittál</span>, és fizess! :)</p>
       <ul class="names">${calc.people.map((pc) => `<li><a class="name" href="#p-${pc.id}">
-        <span>${esc(pc.name)}</span>${isDone(pc) ? '<span class="ok">✓ kész</span>' : ""}</a></li>`).join("")}</ul>
+        <span>${esc(pc.name)}</span>${isDone(pc) ? CHECK : ""}</a></li>`).join("")}</ul>
     </main>${footer()}`;
 }
 
@@ -153,7 +154,7 @@ function viewPick(pid) {
     return `<h2>${esc(c.label)}</h2><ul class="items">${list.map((it) => row(it, pid)).join("")}</ul>`;
   }).join("");
   const [label, amount] = dueLabel(pc);
-  return `${brandBar()}<main class="wrap">
+  return `${brandBar()}<main class="wrap has-bar">
     <a class="back" href="#">← Másik név</a>
     <h1 class="page">Szia ${esc(pc.name)}!</h1>
     <p class="lead">Jelöld ki, hogy mit <span class="nowrap">ettél-ittál</span>!</p>
