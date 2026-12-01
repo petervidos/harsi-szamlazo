@@ -48,9 +48,10 @@ button{font:inherit;color:inherit}
 .band.home{padding:30px 0 40px}
 .band.home h1{font-size:clamp(18px,5.4vw,40px);line-height:1.1;margin:10px 0 2px;font-weight:700;white-space:nowrap;overflow:hidden}
 .band.home .brand{font-weight:400;font-size:14px;color:var(--bandmuted)}
-.home-lead{margin:10px 0 0;font-size:17px;color:var(--ink)}
+.home-lead{margin:0;font-size:17px;color:var(--ink)}
 
-main{padding:22px 0 130px}
+main.wrap{padding-top:22px;padding-bottom:40px}
+main.wrap.has-bar{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 h1.page{font-size:clamp(26px,6vw,34px);line-height:1.1;margin:2px 0 6px;text-wrap:balance}
 h2{font-size:15px;font-weight:600;color:var(--muted);margin:26px 0 8px;letter-spacing:.01em}
 .lead{color:var(--muted);margin:0 0 6px}
@@ -60,9 +61,9 @@ h2{font-size:15px;font-weight:600;color:var(--muted);margin:26px 0 8px;letter-sp
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
 .names>li{display:flex}
 .names .name{flex:1}
-.name{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;min-height:60px;padding:12px 16px;border-radius:14px;background:var(--paper);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);font-weight:600;font-size:17px;border:2px solid transparent}
+.name{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;min-height:60px;padding:12px 14px;border-radius:14px;background:var(--paper);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);font-weight:600;font-size:16px;border:2px solid transparent}
 .name:hover,.name:focus-visible{border-color:var(--pom);outline:none}
-.name .ok{flex:none;white-space:nowrap;color:var(--ok);font-size:14px;font-weight:500}
+.name .ok{flex:none;display:grid;color:var(--ok)}
 
 /* Tételek */
 .items{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
