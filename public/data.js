@@ -74,9 +74,16 @@ export const DATA = {
     { id: "szoda", cat: "ital", name: "Házmester-szóda", qty: 1, price: 200, desc: "Egy pohár szóda" },
   ],
 
-  // Közös tételek a blokkon: mindenki egyenlően fizeti (szervízdíjjal).
+  // Harsi fogyasztása (fix): ezt mindenki közösen állja, 12 felé.
+  harsi: { edesburgonya: 1 },
+
+  // Közös tétel a blokkon: mindenki egyenlően fizeti (szervízdíjjal).
   shared: [
-    { id: "viz", name: "Mentes ásványvíz 0,75 l", qty: 1, price: 1050, desc: "Az asztalra kért palack; a 3 utántöltés ingyenes volt" },
-    { id: "torta-felszolgalas", name: "Torta felszolgálása", qty: 1, price: 2500, desc: "A hozott torta díja a blokkon („Torta adag”)" },
+    { id: "torta-felszolgalas", name: "Torta felszolgálása", qty: 1, price: 2500 },
+  ],
+
+  // Ezt Vidi állja (nem osztjuk szét): az asztalra kért ásványvíz.
+  payeeExtras: [
+    { id: "viz", name: "ásványvíz", qty: 1, price: 1050 },
   ],
 };
